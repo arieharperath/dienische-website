@@ -23,7 +23,7 @@ index.html          One-Pager
 impressum.html      Impressum (Platzhalter)
 datenschutz.html    Datenschutzerklärung (Platzhalter)
 css/styles.css      Design-Tokens, Layout, Komponenten
-js/main.js          Burger-Menü, Scroll-Reveal, aktiver Menüpunkt, Gläser, Custom Cursor
+js/main.js          Burger-Menü, Scroll-Reveal, aktiver Menüpunkt, Custom Cursor
 assets/
   nische.svg        Logo-Symbol (Trapez-Rahmen), freistehend
   favicon.svg       Favicon
@@ -49,11 +49,10 @@ steht daneben unsichtbar „die Nische“.
 
 ## Interaktionen
 
-- **Gläser** (Bier & Cocktail, im Hero und in der Karte): Hover/Fokus = leichtes Wackeln (max. 6°), Schaum bzw. Drink schwappt nach. Klick/Enter = „Prost“: Glas kippt an, Bläschen steigen auf, „Prost!“ erscheint (und wird Screenreadern angesagt).
-  Die SVGs stehen einmal als `<template id="tpl-beer">` / `<template id="tpl-cocktail">` am Ende von `index.html` und werden per JS in jeden `<button data-glass="beer|cocktail">` eingesetzt. Ein weiteres Glas = einfach einen weiteren Button einfügen.
+- **Nische-Symbol im Hero**: wackelt beim Hovern leicht (federnd, max. 7°).
 - **Custom Cursor**: nur bei Maus (`pointer: fine`). Der normale Cursor bleibt sichtbar; der orange Kreis folgt leicht verzögert und wird über Links/Buttons zum Ring.
 - **Scroll-Reveal**: Elemente mit Klasse `.reveal` blenden beim Scrollen ein.
-- **prefers-reduced-motion**: alle Animationen aus, kein Custom Cursor, keine Bläschen; „Prost!“ erscheint statisch.
+- **prefers-reduced-motion**: alle Animationen aus, kein Custom Cursor.
 
 ## Vor dem Livegang
 

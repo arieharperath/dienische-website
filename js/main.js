@@ -76,60 +76,6 @@
     revealEls.forEach((el) => io.observe(el));
   }
 
-  /* ---------- Gläser: Template einsetzen, Prost-Animation ---------- */
-  const liveStatus = document.getElementById('live-status');
-
-  document.querySelectorAll('[data-glass]').forEach((btn) => {
-    const tpl = document.getElementById('tpl-' + btn.dataset.glass);
-    if (!tpl) return;
-    btn.appendChild(tpl.content.cloneNode(true));
-
-    const prost = document.createElement('span');
-    prost.className = 'glass__prost';
-    prost.setAttribute('aria-hidden', 'true');
-    prost.textContent = 'Prost!';
-    btn.appendChild(prost);
-
-    btn.addEventListener('click', () => {
-      // Animation neu starten, auch bei schnellem Mehrfachklick
-      btn.classList.remove('is-cheers');
-      void btn.offsetWidth;
-      btn.classList.add('is-cheers');
-      // Aufräumen auch dann, wenn kein animationend kommt
-      clearTimeout(btn._cheersTimer);
-      btn._cheersTimer = setTimeout(() => btn.classList.remove('is-cheers'), 1600);
-
-      if (liveStatus) {
-        liveStatus.textContent = '';
-        setTimeout(() => { liveStatus.textContent = 'Prost!'; }, 50);
-      }
-
-      if (!reduceMotion.matches) spawnBubbles(btn);
-    });
-
-    btn.addEventListener('animationend', (e) => {
-      if (e.animationName.startsWith('prost')) btn.classList.remove('is-cheers');
-    });
-  });
-
-  function spawnBubbles(btn) {
-    const count = 7;
-    for (let i = 0; i < count; i++) {
-      const b = document.createElement('span');
-      b.className = 'glass__bubble';
-      const size = 5 + Math.random() * 7;
-      b.style.left = 30 + Math.random() * 35 + '%';
-      b.style.setProperty('--s', size.toFixed(1) + 'px');
-      b.style.setProperty('--x', ((Math.random() - 0.5) * 40).toFixed(0) + 'px');
-      b.style.setProperty('--y', (-60 - Math.random() * 70).toFixed(0) + 'px');
-      b.style.setProperty('--d', (800 + Math.random() * 600).toFixed(0) + 'ms');
-      b.style.animationDelay = (i * 45) + 'ms';
-      b.addEventListener('animationend', () => b.remove(), { once: true });
-      setTimeout(() => b.remove(), 2200);
-      btn.appendChild(b);
-    }
-  }
-
   /* ---------- Custom Cursor (nur Maus, nicht bei reduzierter Bewegung) ---------- */
   const finePointer = window.matchMedia('(pointer: fine)');
 

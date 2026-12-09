@@ -77,12 +77,6 @@
           <a class="btn btn--ghost" href="#besuch">Öffnungszeiten</a>
         </div>
       </div>
-
-      <!-- Interaktive Gläser: Hover = wackeln, Klick = Prost -->
-      <div class="hero__glasses">
-        <button class="glass glass--hero-beer" type="button" data-glass="beer" aria-label="Mit dem Bierglas anstoßen"></button>
-        <button class="glass glass--hero-cocktail" type="button" data-glass="cocktail" aria-label="Mit dem Cocktailglas anstoßen"></button>
-      </div>
     </section>
 
     <!-- ========== ÜBER UNS ========== -->
@@ -112,16 +106,10 @@
     <!-- ========== KARTE ========== -->
     <section class="section section--green section--diag-both menu" id="karte" aria-labelledby="karte-title">
       <div class="container">
-        <header class="menu__head reveal">
-          <div>
-            <p class="eyebrow">Was wir ausschenken</p>
-            <h2 class="section-title" id="karte-title">Karte</h2>
-          </div>
-          <div class="menu__glasses">
-            <button class="glass glass--sm" type="button" data-glass="cocktail" aria-label="Mit dem Cocktailglas anstoßen"></button>
-            <button class="glass glass--sm" type="button" data-glass="beer" aria-label="Mit dem Bierglas anstoßen"></button>
-          </div>
-        </header>
+        <div class="reveal">
+          <p class="eyebrow">Was wir ausschenken</p>
+          <h2 class="section-title" id="karte-title">Karte</h2>
+        </div>
         <!-- TODO: Alle Positionen, Beschreibungen und Preise durch die echte Karte ersetzen -->
         <p class="menu__note reveal"><span class="ph">[PLATZHALTER: Alle Positionen, Beschreibungen und Preise sind Beispiele]</span></p>
 
@@ -289,9 +277,6 @@
     </div>
   </footer>
 
-  <!-- Statusmeldung für Screenreader (z. B. „Prost!“) -->
-  <p class="visually-hidden" aria-live="polite" id="live-status"></p>
-
   <!-- ========== SVG-Bausteine ========== -->
   <!-- Nische-Symbol (perspektivischer Trapez-Rahmen) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -299,44 +284,5 @@
       <path fill="currentColor" fill-rule="evenodd" d="M0 12 100 0v84L0 72Z M20 22v40l60-7V29Z"/>
     </symbol>
   </svg>
-
-  <!-- Bierglas: wird per JS in jeden [data-glass="beer"]-Button geklont -->
-  <template id="tpl-beer">
-    <svg class="glass__svg" viewBox="0 0 100 120" aria-hidden="true" focusable="false">
-      <g class="glass__tilt">
-        <path class="glass__line" d="M71 46h7a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10h-7" fill="none" stroke-width="6"/>
-        <rect class="glass__drink" x="20" y="36" width="46" height="72" rx="3"/>
-        <path class="glass__shine" d="M31 50v44M55 50v44" fill="none" stroke-width="3.5" stroke-linecap="round"/>
-        <rect class="glass__line" x="15" y="27" width="56" height="86" rx="7" fill="none" stroke-width="5"/>
-        <g class="glass__foam glass__slosh">
-          <rect x="13" y="25" width="60" height="16" rx="7"/>
-          <circle cx="22" cy="27" r="9"/>
-          <circle cx="36" cy="20" r="11"/>
-          <circle cx="52" cy="21" r="10"/>
-          <circle cx="65" cy="27" r="8"/>
-          <path d="M57 38h8v12a4 4 0 0 1-8 0Z"/>
-        </g>
-      </g>
-    </svg>
-  </template>
-
-  <!-- Cocktailglas -->
-  <template id="tpl-cocktail">
-    <svg class="glass__svg" viewBox="0 0 100 120" aria-hidden="true" focusable="false">
-      <g class="glass__tilt">
-        <g class="glass__garnish">
-          <circle cx="80" cy="17" r="12" class="glass__foam-fill glass__line" stroke-width="4"/>
-          <path class="glass__line" d="M80 7v20M70 17h20" stroke-width="2.5" fill="none"/>
-        </g>
-        <g class="glass__slosh">
-          <path class="glass__drink" d="M17 26h66L50 61Z"/>
-        </g>
-        <path class="glass__pick" d="M30 6 54 40" fill="none" stroke-width="3" stroke-linecap="round"/>
-        <circle class="glass__foam-fill" cx="48" cy="31" r="6"/>
-        <path class="glass__line" d="M8 17h84L50 64Z" fill="none" stroke-width="5" stroke-linejoin="round"/>
-        <path class="glass__line" d="M50 64v40M30 107h40" fill="none" stroke-width="5" stroke-linecap="round"/>
-      </g>
-    </svg>
-  </template>
 </body>
 </html>

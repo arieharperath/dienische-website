@@ -517,14 +517,6 @@ html:not(.js) .site-header__inner { flex-wrap: wrap; }
 }
 
 /* ---------- 14. Karte ---------- */
-.menu__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-.menu__glasses { display: flex; gap: 1rem; margin-bottom: 1.25rem; }
 .menu__note { margin-bottom: 3rem; }
 
 .menu__grid {
@@ -706,158 +698,25 @@ a.contact__value:hover { color: var(--green); }
   .site-footer__copy { grid-column: 1 / -1; }
 }
 
-/* ---------- 19. Gläser (Bier & Cocktail) ---------- */
-.glass {
-  --glass-line: var(--cream);
-  --glass-drink: var(--orange);
-  --glass-foam: var(--cream);
-  --glass-shine: rgb(255 248 228 / .45);
-  position: relative;
-  display: inline-block;
-  width: var(--glass-size, 6.5rem);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--cream);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.glass--sm { --glass-size: 4.25rem; }
-html:not(.js) .glass { display: none; }
-
-.glass__svg { width: 100%; height: auto; overflow: visible; }
-.glass__line { stroke: var(--glass-line); }
-.glass__drink { fill: var(--glass-drink); }
-.glass__foam > *, .glass__foam-fill { fill: var(--glass-foam); }
-.glass__shine { stroke: var(--glass-shine); }
-.glass__pick { stroke: var(--glass-foam); }
-
-/* Drehpunkt: Glasboden */
-.glass__tilt {
-  transform-box: view-box;
-  transform-origin: 50% 95%;
-}
-.glass__slosh {
+/* ---------- 19. Nische-Symbol im Hero: Wackeln beim Hover ---------- */
+/* Gewackelt wird das <use> im SVG – die Hover-Fläche (das <svg>) bleibt dabei ruhig,
+   so flackert der Hover-Zustand nicht, wenn sich die Form unter der Maus bewegt. */
+.hero__icon use {
   transform-box: fill-box;
-  transform-origin: 50% 80%;
+  transform-origin: 50% 50%;
 }
-
-/* Hover/Fokus: leichtes Wackeln (< 8°), Schaum schwappt nach */
-@keyframes glass-wobble {
-  0%   { transform: rotate(0); }
-  18%  { transform: rotate(-6deg); }
-  38%  { transform: rotate(5deg); }
-  58%  { transform: rotate(-3deg); }
-  78%  { transform: rotate(1.5deg); }
-  100% { transform: rotate(0); }
-}
-@keyframes glass-slosh {
-  0%   { transform: none; }
-  22%  { transform: translateX(2.5px) rotate(5deg); }
-  45%  { transform: translateX(-2.5px) rotate(-5deg); }
-  68%  { transform: translateX(1px) rotate(2deg); }
-  100% { transform: none; }
+@keyframes niche-wobble {
+  0%   { transform: rotate(0) scale(1); }
+  15%  { transform: rotate(-7deg) scale(1.04); }
+  32%  { transform: rotate(6deg) scale(1.04); }
+  50%  { transform: rotate(-4deg) scale(1.02); }
+  68%  { transform: rotate(2.5deg) scale(1.01); }
+  84%  { transform: rotate(-1deg); }
+  100% { transform: rotate(0) scale(1); }
 }
 @media (hover: hover) {
-  .glass:hover .glass__tilt  { animation: glass-wobble 900ms var(--ease-out); }
-  .glass:hover .glass__slosh { animation: glass-slosh 1000ms 60ms var(--ease-out); }
+  .hero__icon:hover use { animation: niche-wobble 900ms var(--ease-out); }
 }
-.glass:focus-visible .glass__tilt  { animation: glass-wobble 900ms var(--ease-out); }
-.glass:focus-visible .glass__slosh { animation: glass-slosh 1000ms 60ms var(--ease-out); }
-
-/* Klick: Prost – Glas kippt an */
-@keyframes glass-cheers {
-  0%   { transform: rotate(0); }
-  30%  { transform: translate(-4px, -10px) rotate(-20deg); }
-  55%  { transform: translate(0, -4px) rotate(6deg); }
-  75%  { transform: rotate(-2deg); }
-  100% { transform: rotate(0); }
-}
-@keyframes glass-cheers-slosh {
-  0%   { transform: none; }
-  30%  { transform: translateX(-3px) rotate(12deg); }
-  60%  { transform: translateX(3px) rotate(-8deg); }
-  100% { transform: none; }
-}
-.glass.is-cheers .glass__tilt  { animation: glass-cheers 750ms var(--ease-spring); }
-.glass.is-cheers .glass__slosh { animation: glass-cheers-slosh 850ms var(--ease-out); }
-/* Cocktailglas kippt in die andere Richtung – sieht nach Anstoßen aus */
-.glass[data-glass="cocktail"].is-cheers .glass__tilt { animation-direction: normal; animation-name: glass-cheers-r; }
-@keyframes glass-cheers-r {
-  0%   { transform: rotate(0); }
-  30%  { transform: translate(4px, -10px) rotate(20deg); }
-  55%  { transform: translate(0, -4px) rotate(-6deg); }
-  75%  { transform: rotate(2deg); }
-  100% { transform: rotate(0); }
-}
-
-/* "Prost!" */
-.glass__prost {
-  position: absolute;
-  left: 50%;
-  bottom: 100%;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--cream);
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, 0.5rem) scale(.6);
-}
-.glass.is-cheers .glass__prost { animation: prost 1100ms var(--ease-spring) forwards; }
-@keyframes prost {
-  0%   { opacity: 0; transform: translate(-50%, 0.5rem) scale(.6) rotate(-6deg); }
-  25%  { opacity: 1; transform: translate(-50%, -0.25rem) scale(1.05) rotate(-6deg); }
-  75%  { opacity: 1; transform: translate(-50%, -0.6rem) scale(1) rotate(-6deg); }
-  100% { opacity: 0; transform: translate(-50%, -1.2rem) scale(1) rotate(-6deg); }
-}
-
-/* Bläschen */
-.glass__bubble {
-  position: absolute;
-  bottom: 35%;
-  width: var(--s, 8px);
-  height: var(--s, 8px);
-  border: 2px solid var(--cream);
-  border-radius: 50%;
-  pointer-events: none;
-  animation: bubble var(--d, 1100ms) var(--ease-out) forwards;
-}
-@keyframes bubble {
-  0%   { opacity: 0; transform: translate(0, 0) scale(.4); }
-  15%  { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--x, 0px), var(--y, -90px)) scale(1); }
-}
-
-/* Gläser im Hero */
-.hero__glasses {
-  display: flex;
-  justify-content: center;
-  gap: 2.5rem;
-  margin-top: 2.75rem;
-  position: relative;
-}
-@media (min-width: 64rem) {
-  .hero__glasses {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    pointer-events: none;
-  }
-  .hero__glasses .glass {
-    position: absolute;
-    pointer-events: auto;
-    --glass-size: clamp(6.5rem, 8vw, 8.5rem);
-    bottom: calc(var(--diag) + 4.5rem);
-  }
-  .glass--hero-beer     { left: max(4vw, calc(50% - 36rem)); }
-  .glass--hero-cocktail { right: max(4vw, calc(50% - 36rem)); bottom: calc(var(--diag) + 7rem) !important; }
-}
-.hero__glasses .glass { animation: rise 800ms 450ms var(--ease-out) both; }
 
 /* ---------- 20. Custom Cursor (nur Maus) ---------- */
 .cursor-dot {
@@ -915,9 +774,6 @@ html:not(.js) .glass { display: none; }
 
 /* ---------- 22. Reduced Motion (Ergänzung) ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .glass__tilt, .glass__slosh { animation: none !important; }
-  .glass__bubble { display: none; }
-  .glass.is-cheers .glass__prost { animation: prost-static 1400ms linear forwards !important; }
-  @keyframes prost-static { 0%, 90% { opacity: 1; transform: translate(-50%, -0.4rem); } 100% { opacity: 0; } }
+  .hero__icon use { animation: none !important; }
   .cursor-dot { display: none; }
 }
