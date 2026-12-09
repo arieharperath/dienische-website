@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -12 108 108">
-  <rect x="-4" y="-12" width="108" height="108" rx="18" fill="#49695A"/>
-  <path fill="#EF8150" fill-rule="evenodd" d="M0 12 100 0v84L0 72Z M20 22v40l60-7V29Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon: weißes (Creme) N im Stil der Wortmarke auf Grün, mit Innenabstand -->
+  <rect width="64" height="64" rx="12" fill="#49695A"/>
+  <path fill="#FFF8E4" d="M18 52V12h9l11 24V12h8v40h-9L26 28v24Z"/>
 </svg>

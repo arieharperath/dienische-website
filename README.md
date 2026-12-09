@@ -26,7 +26,9 @@ css/styles.css      Design-Tokens, Layout, Komponenten
 js/main.js          Burger-Menü, Scroll-Reveal, aktiver Menüpunkt, Custom Cursor
 assets/
   nische.svg        Logo-Symbol (Trapez-Rahmen), freistehend
-  favicon.svg       Favicon
+  favicon.svg       Favicon: weißes N auf Grün (SVG für moderne Browser)
+  favicon-32.png    Favicon-Fallback als PNG
+  apple-touch-icon.png  Icon für den iOS-Homescreen (180 × 180)
   og-image.jpg      Vorschaubild für Social Media (aus dem Plakat zugeschnitten)
 reference/          Plakat als Design-Vorlage (wird nicht ausgeliefert)
 ```
