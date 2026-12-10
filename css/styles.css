@@ -555,7 +555,10 @@ html:not(.js) .site-header__inner { flex-wrap: wrap; }
   border-bottom: 2px dotted var(--green-muted1);
   transform: translateY(-0.25em);
 }
-.menu-item__price { flex: none; font-size: 0.75rem; white-space: nowrap; }
+.menu-item__size { flex: none; font-size: 0.95rem; white-space: nowrap; opacity: 0.85; }
+.menu-cat__note { margin-left: auto; font-size: 1rem; font-weight: 400; letter-spacing: 0.02em; opacity: 0.85; white-space: nowrap; }
+.menu-cat__foot { margin: 1rem 0 0; font-size: 0.9rem; font-style: italic; opacity: 0.85; }
+.menu__allergens { max-width: 46rem; margin: 3.5rem 0 0; font-size: 0.9rem; line-height: 1.5; opacity: 0.85; }
 .menu-item__desc { margin: 0.2rem 0 0; font-size: 1rem; line-height: 1.45; }
 
 /* ---------- 15. Galerie ---------- */

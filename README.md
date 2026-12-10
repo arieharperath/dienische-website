@@ -76,13 +76,11 @@ grep -rn "PLATZHALTER\|TODO" --include='*.html' .
 |---|---|---|
 | `index.html` | `<head>` | `og:url`, absolute `og:image`-URL |
 | `index.html` | Über uns | Konzepttext (aktuell Beispieltext), Foto Innenraum/Team |
-| `index.html` | Karte | Alle Positionen, Beschreibungen und **Preise**; Signature-Drink, Brauerei, Weingüter |
 | `index.html` | Galerie | 6 Fotos: Bar/Theke, Cocktail, Kaffee, Gastraum, Abendstimmung, Snacks/Details |
-| `index.html` | Öffnungszeiten | Zeiten für Mo–So bzw. Ruhetag |
-| `index.html` | Anfahrt | Straße, Hausnummer, PLZ; Lageplan; `destination=` im „Route planen“-Link |
+| `index.html` | Anfahrt | Lageplan |
 | `index.html` | Kontakt | Instagram-Handle + Link, Telefonnummer (`tel:`-Link) |
-| `impressum.html` | gesamt | Adresse, Firmenbuchnummer, Firmenbuchgericht, UID, Gesellschafter:innen, Telefon, Gewerbe, Behörde, Kammer, Bildnachweise |
-| `datenschutz.html` | gesamt | Adresse, Hosting-Details/AVV, Hinweis E-Mail-Anbieter, Stand-Datum |
+| `impressum.html` | gesamt | Firmenbuchnummer, Firmenbuchgericht, UID, Gesellschafter:innen, Telefon, Gewerbe, Behörde, Kammer, Bildnachweise |
+| `datenschutz.html` | gesamt | Hosting-Details/AVV, Hinweis E-Mail-Anbieter, Stand-Datum |
 
 ### Fotos einsetzen
 
