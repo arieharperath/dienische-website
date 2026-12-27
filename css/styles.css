@@ -510,14 +510,6 @@ html:not(.js) .site-header__inner { flex-wrap: wrap; }
 .img-ph--muted   { background: var(--green-muted2); color: var(--green-dark); }
 .img-ph--outline { background: var(--cream); color: var(--green-dark); border: 2px solid var(--green); }
 .img-ph--portrait { aspect-ratio: 4 / 5; }
-.img-ph--map {
-  aspect-ratio: 16 / 10;
-  height: auto;
-  min-height: 0;
-  background: rgb(255 248 228 / .08);
-  border: 2px dashed var(--green-muted1);
-  color: var(--cream);
-}
 
 /* ---------- 13. Über uns ---------- */
 .about__grid {
@@ -649,7 +641,6 @@ html:not(.js) .site-header__inner { flex-wrap: wrap; }
 
 .visit__subtitle { font-size: var(--fs-h3); margin-bottom: 0.75rem; }
 .visit__address { font-style: normal; margin-bottom: 1.5rem; font-size: 1.125rem; }
-.visit__route { margin-top: 1.25rem; }
 
 /* ---------- 17. Kontakt ---------- */
 .contact { position: relative; overflow: hidden; isolation: isolate; }
@@ -673,7 +664,7 @@ html:not(.js) .site-header__inner { flex-wrap: wrap; }
   gap: 1.75rem;
 }
 @media (min-width: 48rem) {
-  .contact__list { grid-template-columns: repeat(3, auto); justify-content: start; gap: 2rem 5rem; }
+  .contact__list { grid-template-columns: repeat(2, auto); justify-content: start; gap: 2rem 5rem; }
 }
 .contact__label {
   display: block;
