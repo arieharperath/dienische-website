@@ -3,6 +3,36 @@
    Design-System abgeleitet vom Eröffnungsplakat
    ========================================================================== */
 
+/* ---------- 0. Schriften (lokal, latin-Subset inkl. Umlaute & ß; Lizenz: SIL OFL 1.1, siehe assets/fonts/) ---------- */
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/big-shoulders-display-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2");
+}
+
 /* ---------- 1. Design-Tokens ---------- */
 :root {
   /* Farben */
@@ -14,8 +44,8 @@
   --orange: #EF8150;       /* Akzent – NUR dekorativ (2.5:1 auf Creme, 2.3:1 auf Grün) */
 
   /* Typografie */
-  --font-display: "Big Shoulders Display", "Oswald", "Arial Narrow", sans-serif;
-  --font-body: "Barlow Semi Condensed", "Oswald", system-ui, sans-serif;
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-body: "Barlow Semi Condensed", system-ui, sans-serif;
 
   --fs-body: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
   --fs-small: 0.9375rem;
