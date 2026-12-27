@@ -76,6 +76,76 @@
     revealEls.forEach((el) => io.observe(el));
   }
 
+  /* ---------- Galerie-Lightbox (natives <dialog>) ---------- */
+  const lightbox = document.querySelector('.lightbox');
+  const galleryLinks = [...document.querySelectorAll('.gallery__link')];
+
+  if (lightbox && typeof lightbox.showModal === 'function' && galleryLinks.length) {
+    const lbImg = lightbox.querySelector('.lightbox__img');
+    const lbCount = lightbox.querySelector('.lightbox__count');
+    let current = 0;
+    let opener = null;
+
+    const show = (index) => {
+      current = (index + galleryLinks.length) % galleryLinks.length;
+      const link = galleryLinks[current];
+      lbImg.classList.remove('is-changing');
+      void lbImg.offsetWidth; // Animation neu starten
+      lbImg.classList.add('is-changing');
+      lbImg.src = link.getAttribute('href');
+      lbImg.alt = link.querySelector('img').alt;
+      lbCount.textContent = `${current + 1} / ${galleryLinks.length}`;
+      // Nachbarbilder vorladen
+      [current - 1, current + 1].forEach((i) => {
+        new Image().src = galleryLinks[(i + galleryLinks.length) % galleryLinks.length].getAttribute('href');
+      });
+    };
+
+    galleryLinks.forEach((link, i) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        opener = link;
+        show(i);
+        lightbox.showModal();
+        lightbox.querySelector('.lightbox__close').focus();
+      });
+    });
+
+    lightbox.querySelector('.lightbox__close').addEventListener('click', () => lightbox.close());
+    lightbox.querySelector('.lightbox__prev').addEventListener('click', () => show(current - 1));
+    lightbox.querySelector('.lightbox__next').addEventListener('click', () => show(current + 1));
+
+    // Klick auf den Hintergrund (alles außer Bild und Buttons) schließt
+    lightbox.addEventListener('click', (e) => {
+      if (!e.target.closest('.lightbox__img, .lightbox__btn')) lightbox.close();
+    });
+
+    lightbox.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
+    });
+
+    // Fokus zurück zur Kachel (Esc schließt nativ über das cancel-Event)
+    lightbox.addEventListener('close', () => {
+      if (opener) opener.focus();
+    });
+
+    // Wischen auf Touch-Geräten
+    let touchX = null, touchY = null;
+    lightbox.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      const dy = e.changedTouches[0].clientY - touchY;
+      touchX = touchY = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
   /* ---------- Custom Cursor (nur Maus, nicht bei reduzierter Bewegung) ---------- */
   const finePointer = window.matchMedia('(pointer: fine)');
 
