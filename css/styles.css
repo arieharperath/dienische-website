@@ -487,29 +487,15 @@ html:not(.js) .site-header__inner { flex-wrap: wrap; }
 .section--green .ph,
 .section--green .placeholder-note { background: rgb(255 248 228 / .1); }
 
-/* ---------- 12. Bild-Platzhalter ---------- */
-.img-ph {
-  position: relative;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 1rem;
+/* ---------- 12. Fotos ---------- */
+picture { display: block; }
+.about__media img {
+  display: block;
   width: 100%;
-  height: 100%;
-  min-height: 12rem;
-  padding: 1.5rem;
-  text-align: center;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
 }
-.img-ph__icon { width: clamp(2.5rem, 6vw, 4rem); }
-.img-ph__label {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8125rem;
-  line-height: 1.4;
-}
-.img-ph--green   { background: var(--green); color: var(--cream); }
-.img-ph--muted   { background: var(--green-muted2); color: var(--green-dark); }
-.img-ph--outline { background: var(--cream); color: var(--green-dark); border: 2px solid var(--green); }
-.img-ph--portrait { aspect-ratio: 4 / 5; }
 
 /* ---------- 13. Über uns ---------- */
 .about__grid {
@@ -593,7 +579,8 @@ html:not(.js) .site-header__inner { flex-wrap: wrap; }
   grid-auto-rows: clamp(9rem, 28vw, 16rem);
   gap: clamp(0.5rem, 1.5vw, 1rem);
 }
-.gallery__item > * { width: 100%; height: 100%; object-fit: cover; }
+.gallery__item > *,
+.gallery__item img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .gallery__item:nth-child(1),
 .gallery__item:nth-child(6) { grid-column: span 2; }
 

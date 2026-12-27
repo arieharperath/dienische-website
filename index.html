@@ -94,11 +94,7 @@
 
         <div class="about__media reveal">
           <svg class="niche-icon about__deco" viewBox="0 0 100 84" aria-hidden="true" focusable="false"><use href="#niche"/></svg>
-          <!-- TODO: durch <img src="assets/…" alt="…" width="…" height="…" loading="lazy"> ersetzen -->
-          <div class="img-ph img-ph--green img-ph--portrait" role="img" aria-label="Platzhalter für ein Foto vom Innenraum">
-            <svg class="niche-icon img-ph__icon" viewBox="0 0 100 84" aria-hidden="true" focusable="false"><use href="#niche"/></svg>
-            <span class="img-ph__label">[PLATZHALTER: Foto Innenraum / Team]</span>
-          </div>
+          <picture><source type="image/webp" srcset="assets/images/ueber-uns-eingang-800.webp 800w, assets/images/ueber-uns-eingang-1600.webp 1600w" sizes="(min-width: 30rem) 28rem, 100vw"><img src="assets/images/ueber-uns-eingang.jpg" alt="Eingang der Nische am Abend: Schild „die Nische – Café Bar“ über der Tür, drinnen sitzen Gäste unter warm leuchtenden Hängelampen, davor fährt verwischt ein Radfahrer vorbei" width="1067" height="1600" loading="lazy" decoding="async" style="object-position: 50% 0%"></picture>
         </div>
       </div>
     </section>
@@ -233,14 +229,13 @@
           <p class="eyebrow">Eindrücke</p>
           <h2 class="section-title" id="galerie-title">Galerie</h2>
         </div>
-        <!-- TODO: Bild-Platzhalter durch <img src="assets/…" alt="…" loading="lazy"> ersetzen (Klasse .gallery__item behalten) -->
         <ul class="gallery__grid" role="list">
-          <li class="gallery__item reveal"><div class="img-ph img-ph--green" role="img" aria-label="Platzhalter für ein Foto der Bar"><svg class="niche-icon img-ph__icon" viewBox="0 0 100 84" aria-hidden="true" focusable="false"><use href="#niche"/></svg><span class="img-ph__label">[PLATZHALTER: Foto Bar / Theke]</span></div></li>
-          <li class="gallery__item reveal"><div class="img-ph img-ph--muted" role="img" aria-label="Platzhalter für ein Foto eines Cocktails"><svg class="niche-icon img-ph__icon" viewBox="0 0 100 84" aria-hidden="true" focusable="false"><use href="#niche"/></svg><span class="img-ph__label">[PLATZHALTER: Foto Cocktail]</span></div></li>
-          <li class="gallery__item reveal"><div class="img-ph img-ph--outline" role="img" aria-label="Platzhalter für ein Foto vom Kaffee"><svg class="niche-icon img-ph__icon" viewBox="0 0 100 84" aria-hidden="true" focusable="false"><use href="#niche"/></svg><span class="img-ph__label">[PLATZHALTER: Foto Kaffee]</span></div></li>
-          <li class="gallery__item reveal"><div class="img-ph img-ph--muted" role="img" aria-label="Platzhalter für ein Foto vom Gastraum"><svg class="niche-icon img-ph__icon" viewBox="0 0 100 84" aria-hidden="true" focusable="false"><use href="#niche"/></svg><span class="img-ph__label">[PLATZHALTER: Foto Gastraum]</span></div></li>
-          <li class="gallery__item reveal"><div class="img-ph img-ph--green" role="img" aria-label="Platzhalter für ein Foto von Gästen am Abend"><svg class="niche-icon img-ph__icon" viewBox="0 0 100 84" aria-hidden="true" focusable="false"><use href="#niche"/></svg><span class="img-ph__label">[PLATZHALTER: Foto Abendstimmung]</span></div></li>
-          <li class="gallery__item reveal"><div class="img-ph img-ph--outline" role="img" aria-label="Platzhalter für ein Foto von Snacks"><svg class="niche-icon img-ph__icon" viewBox="0 0 100 84" aria-hidden="true" focusable="false"><use href="#niche"/></svg><span class="img-ph__label">[PLATZHALTER: Foto Snacks / Details]</span></div></li>
+          <li class="gallery__item reveal"><picture><source type="image/webp" srcset="assets/images/galerie-01-cocktail-gin-800.webp 800w, assets/images/galerie-01-cocktail-gin-1600.webp 1600w" sizes="(min-width: 48rem) 66vw, 100vw"><img src="assets/images/galerie-01-cocktail-gin.jpg" alt="Roter Cocktail in einer Coupette mit Zuckerrand, daneben eine Flasche Tanqueray Gin und eine Schale gerösteter Mais" width="1067" height="1600" loading="lazy" decoding="async" style="object-position: 50% 45%"></picture></li>
+          <li class="gallery__item reveal"><picture><source type="image/webp" srcset="assets/images/galerie-02-sour-alkoholfrei-800.webp 800w, assets/images/galerie-02-sour-alkoholfrei-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 50vw"><img src="assets/images/galerie-02-sour-alkoholfrei.jpg" alt="Alkoholfreier Sour mit Schaumkrone neben einer Flasche Rebels 0.0 % Malt Blend und einer Schale Oliven" width="1067" height="1600" loading="lazy" decoding="async" style="object-position: 50% 60%"></picture></li>
+          <li class="gallery__item reveal"><picture><source type="image/webp" srcset="assets/images/galerie-03-negroni-800.webp 800w, assets/images/galerie-03-negroni-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 50vw"><img src="assets/images/galerie-03-negroni.jpg" alt="Roter Drink mit Orangenzeste im Tumbler vor einer Flasche Wermut, daneben gerösteter Mais" width="1067" height="1600" loading="lazy" decoding="async" style="object-position: 50% 65%"></picture></li>
+          <li class="gallery__item reveal"><picture><source type="image/webp" srcset="assets/images/galerie-04-himbeer-drink-800.webp 800w, assets/images/galerie-04-himbeer-drink-1600.webp 1600w" sizes="(min-width: 48rem) 66vw, 50vw"><img src="assets/images/galerie-04-himbeer-drink.jpg" alt="Alkoholfreier Himbeer-Drink mit frischen Himbeeren am Spieß neben einer Flasche Rebels 0.0 % Botanical Dry" width="1067" height="1600" loading="lazy" decoding="async" style="object-position: 50% 60%"></picture></li>
+          <li class="gallery__item reveal"><picture><source type="image/webp" srcset="assets/images/galerie-05-drinks-an-der-theke-800.webp 800w, assets/images/galerie-05-drinks-an-der-theke-1600.webp 1600w" sizes="(min-width: 48rem) 66vw, 50vw"><img src="assets/images/galerie-05-drinks-an-der-theke.jpg" alt="Mehrere Drinks nebeneinander auf der Theke, eine Hand legt die Garnitur auf, im Hintergrund Gäste" width="1067" height="1600" loading="lazy" decoding="async" style="object-position: 50% 45%"></picture></li>
+          <li class="gallery__item reveal"><picture><source type="image/webp" srcset="assets/images/galerie-06-spritz-alkoholfrei-800.webp 800w, assets/images/galerie-06-spritz-alkoholfrei-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw"><img src="assets/images/galerie-06-spritz-alkoholfrei.jpg" alt="Spritz im Weinglas mit Orangenscheibe neben einer Flasche Rebels 0.0 % Rosso, dahinter warm leuchtende Hängelampen" width="1067" height="1600" loading="lazy" decoding="async" style="object-position: 50% 55%"></picture></li>
         </ul>
       </div>
     </section>
