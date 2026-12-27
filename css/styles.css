@@ -505,18 +505,31 @@ picture { display: block; }
 }
 .about__text { max-width: 36rem; }
 .about__media {
+  --frame-offset: 12px;
   position: relative;
   max-width: 28rem;
   width: 100%;
   justify-self: center;
+  /* Platz für den versetzten Rahmen, damit er nichts überlappt */
+  margin-bottom: var(--frame-offset);
 }
-/* Nische als Deko hinter dem Foto */
-.about__deco {
+@media (min-width: 48rem) {
+  .about__media { --frame-offset: 20px; }
+}
+/* Versetzter Konturrahmen hinter dem Foto */
+.about__media::before {
+  content: "";
   position: absolute;
+  inset: 0;
   z-index: -1;
-  width: 42%;
-  right: -9%;
-  top: -7%;
+  border: 5px solid var(--orange);
+  transform: translate(var(--frame-offset), var(--frame-offset));
+  pointer-events: none;
+}
+/* Rahmen gleitet beim Einblenden nach (nur mit JS und ohne reduzierte Bewegung) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .about__media::before { transition: transform 700ms var(--ease-out) 250ms; }
+  .js .about__media.reveal:not(.is-visible)::before { transform: none; }
 }
 .about { position: relative; isolation: isolate; }
 
